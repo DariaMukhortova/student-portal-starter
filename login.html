@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход — Личный кабинет студента</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <span class="site-title">Личный кабинет студента</span>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="login.html" aria-current="page">Вход</a>
+        <a href="profile.html">Профиль</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+      <form class="login-form" action="profile.html" method="get" novalidate>
+    <p id="login-message" class="login-message" aria-live="polite"></p>
+      <h1>Вход</h1>
+
+      <div class="form-group">
+        <label for="login">Логин</label>
+        <input id="login" name="login" type="text" required>
+      </div>
+
+      <div class="form-group">
+        <label for="pwd">Пароль</label>
+        <input id="pwd" name="password" type="password" required>
+      </div>
+
+      <label class="checkbox-label" for="remember">
+        <input id="remember" name="remember" type="checkbox">
+        Запомнить меня
+      </label>
+
+      <button type="submit" class="btn-submit">Войти</button>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>Учебный портал · Лабораторная работа №2</span>
+    </div>
+  </footer>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
