@@ -4,7 +4,7 @@ function validateLogin(login, password) {
     return "Заполните оба поля";
   }
 
-  if (login === "ivanov" && password === "student123") {
+  if (login === "Mukhortova" && password === "124578") {
     return "Добро пожаловать!";
   }
 
@@ -12,8 +12,8 @@ function validateLogin(login, password) {
 }
 
 console.log(validateLogin("", ""));
-console.log(validateLogin("ivanov", "wrong"));
-console.log(validateLogin("ivanov", "student123"));
+console.log(validateLogin("Mukhortova", "wrong"));
+console.log(validateLogin("Mukhortova", "124578"));
 
 // Шаг 3. Массив оценок
 const grades = [
