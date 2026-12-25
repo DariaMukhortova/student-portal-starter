@@ -18,7 +18,8 @@
   </header>
 
   <main class="page-main">
-    <form class="login-form" action="profile.html" method="get">
+      <form class="login-form" action="profile.html" method="get" novalidate>
+    <p id="login-message" class="login-message" aria-live="polite"></p>
       <h1>Вход</h1>
 
       <div class="form-group">
@@ -45,5 +46,6 @@
       <span>Учебный портал · Лабораторная работа №2</span>
     </div>
   </footer>
+  <script src="js/app.js" defer></script>
 </body>
 </html>

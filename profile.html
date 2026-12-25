@@ -17,8 +17,15 @@
     </div>
   </header>
 
-  <main class="page-main">
-    <section class="profile-card" aria-label="Карточка студента">
+    <main class="page-main page-main--profile">
+    <nav class="tabs" aria-label="Разделы профиля">
+      <button type="button" class="tab-button is-active" data-target="#tab-profile">Профиль</button>
+      <button type="button" class="tab-button" data-target="#tab-grades">Оценки</button>
+      <button type="button" class="tab-button" data-target="#tab-contacts">Контакты</button>
+    </nav>
+
+    <section id="tab-profile" class="tab-panel">
+        <section class="profile-card" aria-label="Карточка студента">
       <div class="profile-avatar" aria-hidden="true">
         <span>МД</span>
       </div>
@@ -48,16 +55,34 @@
 
         <div class="profile-field">
           <span class="profile-field__label">Телефон</span>
-          <span class="profile-field__value">+7 999 999 99 99</span>
+          <span class="profile-field__value">+7 999 999-99-99</span>
         </div>
       </div>
     </section>
-  </main>
+    </section>
 
+    <section id="tab-grades" class="tab-panel is-hidden">
+      <div class="panel-card">
+        <h2>Оценки</h2>
+        <ul id="grades-list" class="grades-list"></ul>
+      </div>
+    </section>
+
+    <section id="tab-contacts" class="tab-panel is-hidden">
+      <div class="panel-card">
+        <h2>Контакты</h2>
+        <p><strong>Email:</strong> mdm200725@list.ru</p>
+        <p><strong>Телефон:</strong> +7 999 999-99-99</p>
+        <p><strong>Группа:</strong> ИСТ-252т</p>
+      </div>
+    </section>
+  </main>
+ 
   <footer class="site-footer">
     <div class="container">
       <span>Учебный портал · Лабораторная работа №2</span>
     </div>
   </footer>
+  <script src="js/app.js" defer></script>
 </body>
 </html>
