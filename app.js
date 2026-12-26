@@ -17,18 +17,19 @@ console.log(validateLogin("Mukhortova", "124578"));
 
 // Шаг 3. Массив оценок
 const grades = [
-  { subject: "Проектирование интерфейсов", semester: 3, grade: 5 },
-  { subject: "Базы данных", semester: 3, grade: 4 },
-  { subject: "Операционные системы", semester: 2, grade: 4 },
+  { subject: "Проектирование интерфейсов", semester: 3, grade: 4 },
+  { subject: "Базы данных", semester: 3, grade: 5 },
+  { subject: "Операционные системы", semester: 2, grade: 3 },
+  { subject: "Веб-разработка", semester: 4, grade: 5 },
+  { subject: "Тестирование ПО", semester: 4, grade: 4 },
 ];
 
-// Шаг 4. Функции работы с оценками
 function getGradesBySemester(gradesList, semester) {
   return gradesList.filter((item) => item.semester === semester);
 }
 
 function getAverageGrade(gradesList) {
-  if (gradesList.length === 0) {
+  if (!Array.isArray(gradesList) || gradesList.length === 0) {
     return 0;
   }
 
@@ -36,17 +37,29 @@ function getAverageGrade(gradesList) {
   return sum / gradesList.length;
 }
 
-console.log("Семестр 3:", getGradesBySemester(grades, 3));
-console.log("Средний балл:", getAverageGrade(grades));
-console.log("Средний балл (3 семестр):", getAverageGrade(getGradesBySemester(grades, 3)));
+function getYearGrades(gradesList) {
+  return gradesList.filter((item) => item.semester === 3 || item.semester === 4);
+}
 
+const semester3 = getGradesBySemester(grades, 3);
+const semester4 = getGradesBySemester(grades, 4);
+const yearGrades = getYearGrades(grades);
+
+console.log("Семестр 3:", semester3);
+console.log("Средний балл (3 семестр):", getAverageGrade(semester3));
+
+console.log("Семестр 4:", semester4);
+console.log("Средний балл (4 семестр):", getAverageGrade(semester4));
+
+console.log("Итог за год (3 и 4 семестры, без 2-го):", yearGrades);
+console.log("Средний балл за год (3 и 4 семестры):", getAverageGrade(yearGrades));
 // 1. Средний балл за конкретный семестр
 function getAverageGradeBySemester(gradesList, semester) {
   const filtered = getGradesBySemester(gradesList, semester);
   return getAverageGrade(filtered);
 }
 
-// Пример стрелочной функции (переписанный вариант из лабораторной работы №3)
+// Пример стрелочной функции 
 const getGradesBySemesterArrow = (gradesList, semester) =>
   gradesList.filter((item) => item.semester === semester);
 
